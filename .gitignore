@@ -1,0 +1,43 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
+
+# Oracle client / SQL*Plus / SQLcl artefacts
+*.log
+*.lst
+*.trc
+*.trm
+*.dmp
+*.bak
+*.bad
+spool*.txt
+*.sqlplus
+login.sql.local
+
+# Local env / credentials (never commit)
+.env
+.env.*
+*.pem
+*.p12
+*.jks
+wallet/
+Wallet_*/
+ojdbc.properties
+tnsnames.ora.local
+
+# APEX / export clutter
+*.csv
+export/
+apex_export/
+
+# Python / tooling (if used for local checks)
+__pycache__/
+*.pyc
+.venv/
+venv/

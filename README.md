@@ -10,9 +10,19 @@ Academic relational database coursework in Oracle APEX (2026).
 | [SQL Practice](04-sql-practice/) | 1 | 5 | 0 |
 | Total | 11 | 48 | 6 |
 
+Packaging inventory, static integrity checks and known limitations are recorded in [QUALITY_AUDIT.md](QUALITY_AUDIT.md).
+
+## Required Oracle environment
+
+- **Engine:** Oracle Database 12c or later, or Oracle APEX on Autonomous Database / [oracleapex.com](https://oracleapex.com)
+- **Client:** SQL Workshop, SQL*Plus or SQLcl with UTF-8 support for Cyrillic HR text (`NLS_LANG` / tool encoding must accept UTF-8)
+- **Schema:** an empty disposable schema or isolated APEX workspace only
+- **Do not** run CREATE/INSERT scripts against an existing populated coursework schema
+- **Do not** treat SQLite or PostgreSQL success as proof of Oracle compatibility
+
 ## Run
 
-Use an empty Oracle database schema or isolated APEX workspace. Run each project's numbered scripts in order. Never run the CREATE/INSERT scripts against an existing coursework database. SQL Practice is an independent exported customer-copy snapshot. No GitHub Pages deployment is needed.
+Run each project's numbered scripts in ascending order (`01_` → `02_` → `03_` when present → `04_` → academic scripts). SQL Practice is an independent exported customer-copy snapshot. No GitHub Pages deployment is needed.
 
 ## Provenance and limitations
 
