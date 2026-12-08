@@ -1,44 +1,25 @@
-
 # SQL Database Projects
 
-A collection of relational database projects and SQL assignments completed during my university studies.
+Academic relational database coursework in Oracle APEX (2026).
 
-## Technologies
+| Project | Tables | Rows | Views |
+|---|---:|---:|---:|
+| [Warehouse](01-warehouse/) | 5 | 24 | 0 |
+| [Real Estate](02-real-estate/) | 2 | 7 | 3 |
+| [Human Resources](03-human-resources/) | 3 | 12 | 3 |
+| [SQL Practice](04-sql-practice/) | 1 | 5 | 0 |
+| Total | 11 | 48 | 6 |
 
-- SQL
-- Oracle Database
-- Oracle APEX
+## Run
 
-## Projects
+Use an empty Oracle database schema or isolated APEX workspace. Run each project's numbered scripts in order. Never run the CREATE/INSERT scripts against an existing coursework database. SQL Practice is an independent exported customer-copy snapshot. No GitHub Pages deployment is needed.
 
-### Sales and Inventory Database
+## Provenance and limitations
 
-A relational database containing information about vendors, products, customers, orders and order items.
-
-### Apartment Management Database
-
-A database designed to store and retrieve information about apartments and their owners.
-
-## SQL Concepts
-
-- CREATE TABLE
-- PRIMARY KEY and FOREIGN KEY
-- INSERT, UPDATE and DELETE
-- SELECT queries
-- Filtering and sorting
-- JOIN operations
-- Aggregate functions
-- GROUP BY and HAVING
-- Subqueries
-- Views
-
-## Learning Outcomes
-
-- Relational database design
-- Managing relationships between tables
-- Writing SQL queries
-- Retrieving and analyzing structured data
-
-## Author
-
-Arina Safronova
+- Table definitions, foreign keys and views are decoded from the APEX DDL export. Original Russian query comments are preserved where possible.
+- INSERT scripts are newly generated from the 11 exported CSV snapshots. The older vendor/product population scripts and Task_1 setup are superseded by these snapshots to avoid duplicate rows or stale references. Task_1 verification queries are retained separately.
+- Cyrillic HR CSV text was damaged. Department names, education, gender and job titles were recovered from original NC.sql result comments by ID; employee and child names are replaced by synthetic labels. HR result comments containing names were omitted; CREATE VIEW changed to CREATE OR REPLACE VIEW to allow replay after the view script.
+- Owner names, phones, apartment and street addresses, customer contacts and email addresses were anonymized. The textbook Michelle Green phonetic-search example is retained because original queries depend on it. Dates, identifiers and numeric values are retained from academic sample data. No raw CSV exports or APEX account/workspace metadata are included.
+- The current export lacks order 20008 and has only two order items. Original queries for 20008 are retained; they return no detail rows (COUNT returns zero and SUM returns NULL). Some historical comments describe results from an earlier dataset, not this snapshot.
+- No original standalone real-estate practice query script was supplied; the three exported views and newly generated count checks are included instead. CustCopy is a snapshot, not a reconstruction of its original exercise.
+- Static consistency checks only; Oracle execution and full query results are not verified. Date-dependent queries use SYSDATE and may change over time.

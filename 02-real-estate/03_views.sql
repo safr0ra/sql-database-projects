@@ -1,0 +1,20 @@
+CREATE OR REPLACE FORCE EDITIONABLE VIEW "APARTMENTOWNERSHIP" ("OWN_NAME", "APARTMENT_COUNT", "TOTAL_AREA") AS 
+  SELECT Owners.own_name,
+       COUNT(*) AS apartment_count,
+       SUM(Apartments.apart_area) AS total_area
+FROM Owners, Apartments
+WHERE Owners.own_id = Apartments.own_id
+GROUP BY Owners.own_name;
+
+CREATE OR REPLACE FORCE EDITIONABLE VIEW "ONEROOMOWNERS" ("OWN_NAME", "OWN_PHONE", "APART_AREA") AS 
+  SELECT Owners.own_name,
+       Owners.own_phone,
+       Apartments.apart_area
+FROM Owners, Apartments
+WHERE Owners.own_id = Apartments.own_id
+AND apart_rooms = 1;
+
+CREATE OR REPLACE FORCE EDITIONABLE VIEW "TWOROOMAPARTMENTS" ("APART_ID", "OWN_ID", "APART_AREA", "APART_LIVING", "APART_ROOMS", "APART_KITCHEN_AREA", "APART_FLOOR", "TOTAL_FLOORS", "APART_PRICE", "APART_ADDRESS", "APART_DATE") AS 
+  SELECT "APART_ID","OWN_ID","APART_AREA","APART_LIVING","APART_ROOMS","APART_KITCHEN_AREA","APART_FLOOR","TOTAL_FLOORS","APART_PRICE","APART_ADDRESS","APART_DATE"
+FROM Apartments
+WHERE apart_rooms = 2;
